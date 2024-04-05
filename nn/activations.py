@@ -57,3 +57,13 @@ class Softmax:
     def backward(self, grad):
         dot = np.sum(grad * self.out, axis=1, keepdims=True)
         return self.out * (grad - dot)
+
+_REGISTRY = {"relu": ReLU, "sigmoid": Sigmoid, "tanh": Tanh, "softmax": Softmax}
+
+
+def get_activation(name):
+    """Return a new activation instance by name."""
+    key = name.lower()
+    if key not in _REGISTRY:
+        raise ValueError(f"unknown activation: {name!r}")
+    return _REGISTRY[key]()
