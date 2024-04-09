@@ -18,3 +18,8 @@ class Sequential:
 
     def predict(self, x):
         return np.argmax(self.forward(x), axis=1)
+
+    def backward(self, grad):
+        for layer in reversed(self.layers):
+            grad = layer.backward(grad)
+        return grad
