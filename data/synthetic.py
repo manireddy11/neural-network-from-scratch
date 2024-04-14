@@ -37,3 +37,11 @@ def one_hot(y, n_classes):
     out = np.zeros((len(y), n_classes))
     out[np.arange(len(y)), y] = 1.0
     return out
+
+def split_train_val(X, y, val_ratio=0.2, seed=42):
+    """Shuffle and split arrays into train and validation parts."""
+    rng = np.random.default_rng(seed)
+    perm = rng.permutation(len(X))
+    n_val = int(len(X) * val_ratio)
+    val_idx, train_idx = perm[:n_val], perm[n_val:]
+    return X[train_idx], y[train_idx], X[val_idx], y[val_idx]
