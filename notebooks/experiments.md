@@ -20,3 +20,7 @@ Observations:
 - Add mini-batch shuffling tests
 - Compare CrossEntropyLoss with MSE on one-hot targets
 - Plot decision boundaries for each optimizer
+
+## Final defaults
+
+- hidden=32, lr=0.02, epochs=250, batch_size=32, Adam

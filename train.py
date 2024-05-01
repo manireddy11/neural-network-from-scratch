@@ -12,9 +12,9 @@ from nn.optim import Adam
 def parse_args():
     parser = argparse.ArgumentParser(description="Train a NumPy MLP on synthetic data")
     parser.add_argument("--dataset", choices=["moons", "blobs"], default="moons")
-    parser.add_argument("--epochs", type=int, default=200)
-    parser.add_argument("--hidden", type=int, default=16)
-    parser.add_argument("--lr", type=float, default=0.05)
+    parser.add_argument("--epochs", type=int, default=250)
+    parser.add_argument("--hidden", type=int, default=32)
+    parser.add_argument("--lr", type=float, default=0.02)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
