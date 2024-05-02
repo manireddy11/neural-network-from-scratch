@@ -47,3 +47,7 @@ pytest -q
 
 `CrossEntropyLoss` applies softmax internally, so the final layer should output
 raw logits (no `Softmax` layer before the loss).
+
+## License
+
+MIT
